@@ -112,11 +112,12 @@ func build_props() -> void:
 func build_camera() -> void:
 	var camera := Camera3D.new()
 	camera.name = "Camera3D"
-	camera.position = Vector3(0, 2.2, 6)
+	camera.position = Vector3(0, 1.7, 6)
+	camera.rotation = Vector3(-0.12, 0, 0)
 	camera.fov = 70.0
 	camera.current = true
+	camera.set_script(load("res://scripts/player_controller.gd"))
 	add_child(camera)
-	camera.look_at(Vector3(0, 1.0, -2.0))
 
 func make_box(parent: Node3D, node_name: String, box_size: Vector3, node_position: Vector3, material: Material, node_rotation: Vector3 = Vector3.ZERO) -> MeshInstance3D:
 	var mesh := BoxMesh.new()
