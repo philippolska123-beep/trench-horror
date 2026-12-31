@@ -1,5 +1,9 @@
 extends Node3D
 
+const MUD_TEXTURE = preload("res://assets/textures/mud.png")
+const WOOD_TEXTURE = preload("res://assets/textures/wood.png")
+const METAL_TEXTURE = preload("res://assets/textures/metal.png")
+
 var mud_material: StandardMaterial3D
 var wood_material: StandardMaterial3D
 var metal_material: StandardMaterial3D
@@ -15,7 +19,7 @@ func _ready() -> void:
 	metal_material.roughness = 0.5
 	fabric_material = make_material(Color(0.20, 0.22, 0.19), "fabric", 44)
 	paper_material = make_material(Color(0.75, 0.72, 0.62), "paper", 55)
-	filter_material = make_material(Color(0.30, 0.20, 0.12), "wood", 66)
+	filter_material = make_material(Color(0.30, 0.20, 0.12), "filter", 66)
 
 	build_environment()
 	build_trench()
@@ -55,7 +59,15 @@ func make_texture(base_color: Color, kind: String, seed_value: int) -> ImageText
 func make_material(base_color: Color, kind: String, seed_value: int) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(1, 1, 1, 1)
-	material.albedo_texture = make_texture(base_color, kind, seed_value)
+	match kind:
+		"mud":
+			material.albedo_texture = MUD_TEXTURE
+		"wood":
+			material.albedo_texture = WOOD_TEXTURE
+		"metal":
+			material.albedo_texture = METAL_TEXTURE
+		_:
+			material.albedo_texture = make_texture(base_color, kind, seed_value)
 	material.roughness = 0.85
 	return material
 
